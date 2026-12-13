@@ -11,6 +11,7 @@
     "deploy": "astro build && wrangler deploy",
     "check": "astro check",
     "test": "node --test --import ./tests/register-typescript.mjs tests/backend.test.mjs",
+    "test:browser": "playwright test",
     "google:auth": "node --env-file=.env scripts/google-oauth.mjs",
     "astro": "astro"
   },
@@ -21,6 +22,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@playwright/test": "1.66.0",
     "@types/node": "^26.6.6",
     "typescript": "^6.0.3",
     "wrangler": "^4.157.0"
