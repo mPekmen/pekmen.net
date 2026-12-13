@@ -42,7 +42,6 @@ export const GET: APIRoute = async ({ locals }) => {
     <link>${base}/tr/blog/</link>
     <description>Hızlı, sade ürünler ve arkalarındaki sistemler üzerine notlar.</description>
     <language>tr</language>
-    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${base}/rss.xml" rel="self" type="application/rss+xml" />
 ${items}
   </channel>

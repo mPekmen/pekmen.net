@@ -16,6 +16,9 @@ import { POST as logoutPost } from "../src/pages/api/admin/logout.ts";
 import { POST as messagePost } from "../src/pages/api/admin/messages.ts";
 import { POST as contentPost } from "../src/pages/api/admin/content.ts";
 import { contentRow, publicIntro, publicPosts, publicProjects, serveCover, storeCover } from "../src/server/studio-content.ts";
+import { pageRedirect } from "../src/server/page-redirect.ts";
+import { pageGraph, shareImage } from "../src/data/seo.ts";
+import { GET as sitemap } from "../src/pages/sitemap-index.xml.ts";
 import { readStudioAnalytics } from "../src/server/studio-analytics.ts";
 import { inboxSummary, listMessages } from "../src/server/studio-messages.ts";
 import { GET as adminBookings } from "../src/pages/api/admin/bookings.ts";
@@ -466,6 +469,50 @@ function studioDatabase(t) {
     async first() { return db.prepare(sql).get() ?? null; },
   }) };
 }
+
+test("page redirects respect Studio slugs and avoid unrelated routes", async (t) => {
+  const db = studioDatabase(t);
+  const alias = "/projects/pekmen";
+  assert.equal(await pageRedirect("GET", "/en" + alias, "en", alias, db), "/projects/pekmen-net/");
+  assert.equal(await pageRedirect("HEAD", "/de/about", "de", "/about"), "/de/about/");
+  assert.equal(await pageRedirect("POST", "/tr/appointment", "tr", "/appointment"), undefined);
+  for (const path of ["/api/contact", "/studio", "/media/test", "/projects/awardbot", "/lab"]) {
+    assert.equal(await pageRedirect("GET", path, "en", path, db), undefined);
+  }
+  await db.prepare("INSERT INTO studio_content VALUES ('project', ?, '{}', NULL, 1, 'v1')").bind("pekmen-net").run();
+  assert.equal(await pageRedirect("GET", alias, "en", alias, db), undefined);
+  await db.prepare("INSERT INTO studio_content VALUES ('project', ?, '{}', ?, 0, 'v1')")
+    .bind("pekmen", JSON.stringify({ slug: "pekmen", year: "2026" })).run();
+  assert.equal(await pageRedirect("GET", alias, "en", alias, db), alias + "/");
+});
+
+test("published copy keeps source records intact and overrides have no inferred lastmod", async (t) => {
+  const db = studioDatabase(t);
+  const raw = JSON.stringify({ en: "Mert Pekmen", tr: "Özel metin", de: "Pekmen" });
+  const insert = "INSERT INTO studio_content VALUES (?, ?, ?, ?, 0, 'v1')";
+  await db.prepare(insert).bind("site", "home", raw, raw).run();
+  assert.equal((await publicIntro(db)).en, "Pekmen");
+  assert.equal((await publicIntro(db)).tr, "Özel metin");
+  assert.equal((await contentRow(db, "site", "home")).published, raw);
+  const project = (await publicProjects()).find(p => p.slug === "pekmen-net");
+  await db.prepare(insert).bind("project", project.slug, "{}", JSON.stringify(project)).run();
+  const xml = await (await sitemap({ locals: { studioMessages: db } })).text();
+  assert.match(xml, /<loc>https:\/\/pekmen.net\/tr\/projects\/pekmen-net\/<\/loc>\s*<xhtml:link/);
+  assert.match(xml, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+});
+
+test("all profile translations share one identity and localized breadcrumbs", () => {
+  for (const lang of ["en", "tr", "de"]) {
+    const root = "https://pekmen.net/" + (lang === "en" ? "" : lang + "/");
+    const graph = pageGraph({ lang, path: "/about/", canonical: root + "about/", pageTitle: "Pekmen" })["@graph"];
+    const profile = graph.find(node => node["@type"] === "ProfilePage");
+    assert.equal(profile.mainEntity["@id"], "https://pekmen.net/#person");
+    assert.equal(profile.isPartOf["@id"], "https://pekmen.net/#website");
+    assert.equal(graph.find(node => node["@id"] === profile.breadcrumb["@id"]).itemListElement[0].item, root);
+  }
+  assert.equal(shareImage("projects", "pekmen-net"), "/share/pekmen-net.png");
+  assert.equal(shareImage("blog", "new-entry"), "/og.png");
+});
 
 test("Studio stores contact messages and protects read and archive actions", async (t) => {
   const locals = { studioMessages: studioDatabase(t) };

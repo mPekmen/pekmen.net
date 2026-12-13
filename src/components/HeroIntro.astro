@@ -11,6 +11,9 @@ const lang = langOf(Astro);
 
 <div class="hero__main">
   <div class="hero__heading">
+    <a class="label hero__profile" href={localePath(lang, "/about/")}>
+      <L10n en="Full-stack developer" tr="Full-stack geliştirici" de="Full-Stack-Entwickler" />
+    </a>
     <h1 class="hero__title">
       <L10n en="Hi, I'm Pekmen." tr="Merhaba, ben Pekmen." de="Hallo, ich bin Pekmen." />
     </h1>

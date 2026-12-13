@@ -1,5 +1,6 @@
 ---
 import { publicProjects } from "../../server/studio-content";
+import { shareImage } from "../../data/seo";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import L10n from "../../components/L10n.astro";
 import IconArrow from "../../components/IconArrow.astro";
@@ -19,12 +20,13 @@ if (!project) {
 }
 
 const next = projects[(projects.indexOf(project) + 1) % projects.length];
-const title = `${project.title} — ${project.category[lang]} — Mert Pekmen`;
+const title = `${project.title} — ${project.category[lang]} — Pekmen`;
 const description = project.summary;
 const total = String(projects.length).padStart(2, "0");
 ---
 
-<BaseLayout title={title} titleTr={title} titleDe={title}
+<BaseLayout image={shareImage("projects", project.slug)} itemName={project.title}
+  title={title} titleTr={title} titleDe={title}
   description={description.en} descriptionTr={description.tr} descriptionDe={description.de}>
   <article class="case project-detail">
     <header class="case-head">
