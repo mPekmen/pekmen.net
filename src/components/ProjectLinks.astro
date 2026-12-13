@@ -23,8 +23,8 @@ const secondary = compact ? "text-link" : "btn btn--outline";
         <IconArrow />
       </a>
     )}
-    {project.repo && <a class={secondary} href={project.repo}>GitHub <IconArrow /></a>}
-    {!compact && project.appStore && <a class="text-link" href={project.appStore}>App Store <IconArrow /></a>}
-    {!compact && project.playStore && <a class="text-link" href={project.playStore}>Google Play <IconArrow /></a>}
+    {project.repo && <a class={secondary} href={project.repo}><span class="brand-name">GitHub</span> <IconArrow /></a>}
+    {!compact && project.appStore && <a class="text-link" href={project.appStore}><span class="brand-name">App Store</span> <IconArrow /></a>}
+    {!compact && project.playStore && <a class="text-link" href={project.playStore}><span class="brand-name">Google Play</span> <IconArrow /></a>}
   </div>
 )}

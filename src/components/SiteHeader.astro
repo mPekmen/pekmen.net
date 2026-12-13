@@ -27,7 +27,7 @@ const bookingActive = path === "/appointment";
         aria-current={workActive ? "page" : undefined}
       >
         <span class="site-nav__label">
-          <L10n en="Work" tr="Projeler" de="Arbeiten" />
+          <L10n en="Projects" tr="Projeler" de="Projekte" />
         </span>
       </a>
       <a
@@ -45,7 +45,7 @@ const bookingActive = path === "/appointment";
         aria-current={aboutActive ? "page" : undefined}
       >
         <span class="site-nav__label">
-          <L10n en="About" tr="Hakkında" de="Über" />
+          <L10n en="About" tr="Hakkımda" de="Über mich" />
         </span>
       </a>
       <a
@@ -95,7 +95,7 @@ const bookingActive = path === "/appointment";
     <a class="menu__link" href={localePath(lang, "/projects")} aria-current={workActive ? "page" : undefined}>
       <span class="menu__index" aria-hidden="true">01</span>
       <span class="menu__label">
-        <L10n en="Work" tr="Projeler" de="Arbeiten" />
+        <L10n en="Projects" tr="Projeler" de="Projekte" />
       </span>
       <IconArrow class="menu__arrow" />
     </a>
@@ -109,7 +109,7 @@ const bookingActive = path === "/appointment";
     <a class="menu__link" href={localePath(lang, "/about")} aria-current={aboutActive ? "page" : undefined}>
       <span class="menu__index" aria-hidden="true">03</span>
       <span class="menu__label">
-        <L10n en="About" tr="Hakkında" de="Über" />
+        <L10n en="About" tr="Hakkımda" de="Über mich" />
       </span>
       <IconArrow class="menu__arrow" />
     </a>
@@ -133,7 +133,7 @@ const bookingActive = path === "/appointment";
     <a class="menu__mail" href={`mailto:${site.email}`}>{site.email}</a>
 
     <div class="menu__meta">
-      <span>{site.locationShort}</span>
+      <span>{lang === "tr" ? "İstanbul, TR" : site.locationShort}</span>
       <time class="menu__clock" data-clock datetime="">--:--</time>
       <LangSwitch class="lang menu__lang" />
     </div>
@@ -147,7 +147,7 @@ const bookingActive = path === "/appointment";
   if (toggle && menu) {
     let closeTimer: number | undefined;
 
-    const pageContent = document.querySelectorAll<HTMLElement>("main, #site-footer");
+    const pageContent = document.querySelectorAll<HTMLElement>(".skip-link, main, #site-footer");
     const setOpen = (open: boolean) => {
       window.clearTimeout(closeTimer);
       toggle.setAttribute("aria-expanded", String(open));
@@ -190,7 +190,9 @@ const bookingActive = path === "/appointment";
 
     window.addEventListener("resize", () => {
       if (window.innerWidth > 900 && toggle.getAttribute("aria-expanded") === "true") {
+        const focusedInMenu = menu.contains(document.activeElement);
         setOpen(false);
+        if (focusedInMenu) document.querySelector<HTMLElement>(".site-header .brand")?.focus();
       }
     });
   }

@@ -6,7 +6,9 @@ import type { StudioDatabase } from "./studio-messages";
 export type Localized = Record<Lang, string>;
 export type ContentKind = "project" | "post" | "site";
 export const siteIntro: Localized = {
-  en: "I build digital products.", tr: "Dijital ürünler geliştiriyorum.", de: "Ich baue digitale Produkte.",
+  en: "I build websites and mobile apps and run the systems behind them.",
+  tr: "Web siteleri ve mobil uygulamalar geliştiriyor, altyapılarını yönetiyorum.",
+  de: "Ich entwickle Websites und mobile Apps und betreue die Systeme dahinter.",
 };
 export const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const reservedPostSlugs = new Set(["tag", "cfmoto-450sr-10000-km", "az-javascript", "tek-kisilik-ekip", "sessiz-arayuz"]);
