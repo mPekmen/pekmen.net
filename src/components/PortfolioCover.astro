@@ -1,0 +1,102 @@
+---
+import type { Project } from "../data/projects";
+import { imageSrcSet } from "../data/images";
+
+interface Props {
+  project: Project;
+  sizes: string;
+  eager?: boolean;
+}
+
+const { project, sizes, eager = false } = Astro.props;
+const { image, screens } = project;
+const builtIn = image === "/projects/" + project.slug + ".webp" && imageSrcSet(image);
+const mobile = builtIn && project.slug === "barber" && screens?.find(screen => screen.src === "/projects/barber-discovery.webp");
+---
+
+<span class="portfolio-cover" data-theme={builtIn ? project.slug : undefined} aria-hidden="true">
+  {image ? (
+    <span class="portfolio-cover__web">
+      <img src={image} srcset={imageSrcSet(image)} sizes={sizes} alt=""
+        width="1200" height="675" loading={eager ? "eager" : "lazy"}
+        fetchpriority={eager ? "high" : undefined} decoding="async" />
+    </span>
+  ) : <span class="portfolio-cover__name">{project.title}</span>}
+  {mobile && (
+    <img class="portfolio-cover__app" src={mobile.src} srcset={mobile.srcset}
+      sizes="(max-width: 900px) 20vw, 180px" alt="" width={mobile.width} height={mobile.height}
+      loading={eager ? "eager" : "lazy"} decoding="async" />
+  )}
+</span>
+
+<style>
+  .portfolio-cover {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    container-type: inline-size;
+    background: var(--cream-2);
+    overflow: hidden;
+  }
+
+  [data-theme="boyaci"] { background: #ecdedb; }
+  [data-theme="pekmen-net"] { background: #ccded3; }
+  [data-theme="barber"] { background: #ded9ee; }
+
+  .portfolio-cover__web {
+    display: block;
+    width: 100%;
+  }
+
+  [data-theme] .portfolio-cover__web {
+    width: 84%;
+    border-radius: 0.9cqw;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 1.4cqw 3cqw #001e171a, 0 0 0 1px #001e1714;
+  }
+
+  [data-theme] .portfolio-cover__web::before {
+    content: "";
+    display: block;
+    height: 2.8cqw;
+    background: radial-gradient(circle, #acb3b1 0.34cqw, transparent 0.4cqw)
+      left center / 1.4cqw 100% repeat-x;
+    margin-left: 1cqw;
+    width: 4.2cqw;
+  }
+
+  .portfolio-cover .portfolio-cover__web img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .portfolio-cover:has(.portfolio-cover__app) .portfolio-cover__web {
+    width: 77%;
+    margin-right: 12%;
+  }
+
+  .portfolio-cover img.portfolio-cover__app {
+    position: absolute;
+    right: 5.5%;
+    bottom: 6%;
+    width: 20%;
+    height: auto;
+    aspect-ratio: 600 / 1298;
+    border: 0.45cqw solid var(--ink);
+    border-radius: 2.5cqw;
+    box-shadow: 0 1.4cqw 3cqw #001e1726;
+  }
+
+  .portfolio-cover__name {
+    font-size: 7cqw;
+    max-width: 85%;
+    overflow-wrap: anywhere;
+  }
+</style>

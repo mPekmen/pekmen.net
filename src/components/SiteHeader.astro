@@ -62,15 +62,6 @@ const bookingActive = path === "/appointment";
     <div class="header__actions">
       <LangSwitch class="lang lang--header" />
 
-      <a
-        class="header__cta"
-        href={localePath(lang, "/appointment")}
-        aria-current={bookingActive ? "page" : undefined}
-      >
-        <L10n en="Book a call" tr="Randevu al" de="Termin buchen" />
-        <IconArrow />
-      </a>
-
       <button
         class="menu-toggle"
         type="button"

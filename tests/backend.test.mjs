@@ -17,6 +17,7 @@ import { POST as messagePost } from "../src/pages/api/admin/messages.ts";
 import { POST as contentPost } from "../src/pages/api/admin/content.ts";
 import { contentRow, publicIntro, publicPosts, publicProjects, serveCover, storeCover } from "../src/server/studio-content.ts";
 import { pageRedirect } from "../src/server/page-redirect.ts";
+import { portfolioOrder } from "../src/data/projects.ts";
 import { pageGraph, shareImage } from "../src/data/seo.ts";
 import { GET as sitemap } from "../src/pages/sitemap-index.xml.ts";
 import { readStudioAnalytics } from "../src/server/studio-analytics.ts";
@@ -469,6 +470,23 @@ function studioDatabase(t) {
     async first() { return db.prepare(sql).get() ?? null; },
   }) };
 }
+
+test("portfolio selection keeps Studio order intact and never revives hidden projects", async () => {
+  const items = await publicProjects();
+  const original = structuredClone(items);
+  const app = items.find(item => item.slug === "barber");
+  const others = items.filter(item => item !== app);
+  const ordered = portfolioOrder(items);
+  assert.equal(ordered[0].slug, "barber");
+  assert.deepEqual(ordered.map(item => item.index), ["01", "02", "03"]);
+  assert.deepEqual(items, original);
+  assert.deepEqual(portfolioOrder([]), []);
+  assert.equal(portfolioOrder([app])[0].index, "01");
+  assert.deepEqual(portfolioOrder(others).map(item => item.slug), others.map(item => item.slug));
+  assert.equal(portfolioOrder([...others, { ...app, archived: true }]).at(-1).slug, "barber");
+  const more = [...others, ...others, app];
+  assert.equal(portfolioOrder(more).slice(0, 4)[0].slug, "barber");
+});
 
 test("page redirects respect Studio slugs and avoid unrelated routes", async (t) => {
   const db = studioDatabase(t);

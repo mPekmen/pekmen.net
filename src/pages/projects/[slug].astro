@@ -1,4 +1,5 @@
 ---
+import { portfolioOrder } from "../../data/projects";
 import { publicProjects } from "../../server/studio-content";
 import { shareImage } from "../../data/seo";
 import BaseLayout from "../../layouts/BaseLayout.astro";
@@ -10,7 +11,7 @@ import { imageSrcSet } from "../../data/images";
 import { langOf, localePath } from "../../i18n/locale";
 import "../../styles/showcase.css";
 
-const projects = await publicProjects(Astro.locals.studioMessages);
+const projects = portfolioOrder(await publicProjects(Astro.locals.studioMessages));
 const lang = langOf(Astro);
 const project = projects.find((item) => item.slug === Astro.params.slug);
 
@@ -110,20 +111,22 @@ const total = String(projects.length).padStart(2, "0");
 
     {project.screens?.length ? <ProjectGallery screens={project.screens} source={project.appStore} /> : null}
 
-    <section class="case-next">
-      <div class="container">
-        <a class="case-next__link" href={localePath(lang, `/projects/${next.slug}/`)}>
-          <span class="case-next__label">
-            <L10n en="Next project" tr="Sıradaki proje" de="Nächstes Projekt" />
-            <span aria-hidden="true">{next.index} / {total}</span>
-          </span>
-          <span class="case-next__row">
-            <span class="case-next__title">{next.title}</span>
-            <span class="case-next__arrow" aria-hidden="true"><IconArrow /></span>
-          </span>
-          <span class="case-next__text"><L10n {...(next.short ?? next.summary)} /></span>
-        </a>
-      </div>
-    </section>
+    {projects.length > 1 && (
+      <section class="case-next">
+        <div class="container">
+          <a class="case-next__link" href={localePath(lang, `/projects/${next.slug}/`)}>
+            <span class="case-next__label">
+              <L10n en="Next project" tr="Sıradaki proje" de="Nächstes Projekt" />
+              <span aria-hidden="true">{next.index} / {total}</span>
+            </span>
+            <span class="case-next__row">
+              <span class="case-next__title">{next.title}</span>
+              <span class="case-next__arrow" aria-hidden="true"><IconArrow /></span>
+            </span>
+            <span class="case-next__text"><L10n {...(next.short ?? next.summary)} /></span>
+          </a>
+        </div>
+      </section>
+    )}
   </article>
 </BaseLayout>
