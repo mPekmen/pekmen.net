@@ -22,7 +22,7 @@ const latest = projects[0];
 
       {latest && <div class="hero__panel-work">
         <span class="hero__panel-label">
-          <L10n en="Latest work" tr="Son iş" de="Letzte Arbeit" />
+          <L10n en="Latest work" tr="Son proje" de="Neuestes Projekt" />
         </span>
 
         <a class="hero__panel-link" href={localePath(lang, `/projects/${latest.slug}/`)}>
@@ -39,7 +39,7 @@ const latest = projects[0];
       <div class="hero__panel-foot">
         <span class="hero__panel-where">
           <span class="hero__panel-dot" aria-hidden="true"></span>
-          {site.locationShort}
+          {lang === "tr" ? "İstanbul, TR" : site.locationShort}
           <time data-clock datetime="">--:--</time>
         </span>
 
@@ -49,7 +49,7 @@ const latest = projects[0];
               {social.label}
             </a>
           ))}
-          <a href={`mailto:${site.email}`}>E-mail</a>
+          <a href={`mailto:${site.email}`}><L10n en="Email" tr="E-posta" de="E-Mail" /></a>
         </span>
       </div>
     </aside>

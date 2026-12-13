@@ -19,8 +19,8 @@ if (!project) {
 }
 
 const next = projects[(projects.indexOf(project) + 1) % projects.length];
-const title = `${project.title} — Pekmen`;
-const description = project.short ?? project.summary;
+const title = `${project.title} — ${project.category[lang]} — Mert Pekmen`;
+const description = project.summary;
 const total = String(projects.length).padStart(2, "0");
 ---
 

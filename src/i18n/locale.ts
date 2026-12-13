@@ -37,7 +37,7 @@ export function pick(lang: Lang, en: string, tr: string, de: string): string {
 
 /** Prefixes an internal path for a locale. English stays unprefixed. */
 export function localePath(lang: Lang, path: string): string {
-  const clean = path.startsWith("/") ? path : `/${path}`;
+  const clean = normalisePath(path.startsWith("/") ? path : `/${path}`);
   if (lang === DEFAULT_LANG) return clean;
 
   return clean === "/" ? `/${lang}/` : `/${lang}${clean}`;
@@ -62,7 +62,7 @@ export function normalisePath(path: string): string {
 
 /** Absolute canonical URL for the given locale and path. */
 export function canonicalUrl(origin: string, lang: Lang, path: string): string {
-  return new URL(localePath(lang, normalisePath(stripLang(path))), origin).toString();
+  return new URL(localePath(lang, stripLang(path)), origin).toString();
 }
 
 /** Every locale variant of a path, ready for `hreflang` tags. */
