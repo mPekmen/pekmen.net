@@ -180,7 +180,8 @@ const bookingActive = path === "/appointment";
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 900 && toggle.getAttribute("aria-expanded") === "true") {
+      // Reading innerWidth can force layout during the initial resize.
+      if (toggle.getAttribute("aria-expanded") === "true" && window.innerWidth > 900) {
         const focusedInMenu = menu.contains(document.activeElement);
         setOpen(false);
         if (focusedInMenu) document.querySelector<HTMLElement>(".site-header .brand")?.focus();
@@ -195,9 +196,7 @@ const bookingActive = path === "/appointment";
       header.classList.toggle("is-stuck", window.scrollY > 8);
     };
 
-    // Run after the document has laid out so the first scroll read does not
-    // force a reflow while the page is still parsing.
-    requestAnimationFrame(onScroll);
+    // A first-frame scrollY read forces layout. Restored positions also emit scroll.
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 </script>

@@ -68,8 +68,7 @@ const years = sortedYears[0] === sortedYears.at(-1) ? sortedYears[0] : `${sorted
             </div>
 
             <div class="plate__media">
-              <PortfolioCover {project} eager={project.index === "01"}
-                sizes="(min-width: 901px) min(58vw, 840px), 100vw" />
+              <PortfolioCover {project} layout="index" eager={project.index === "01"} />
             </div>
 
             <div class="plate__rail">

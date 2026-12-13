@@ -4,27 +4,39 @@ import { imageSrcSet } from "../data/images";
 
 interface Props {
   project: Project;
-  sizes: string;
+  layout: "grid" | "lead" | "index";
   eager?: boolean;
 }
 
-const { project, sizes, eager = false } = Astro.props;
+const { project, layout, eager = false } = Astro.props;
 const { image, screens } = project;
 const builtIn = image === "/projects/" + project.slug + ".webp" && imageSrcSet(image);
 const mobile = builtIn && project.slug === "barber" && screens?.find(screen => screen.src === "/projects/barber-discovery.webp");
+
+// Mirror .container, the grid gaps and the two 1px borders around the cover.
+const content = "min(100vw, 1560px) - clamp(2.5rem, 8vw, 8rem)";
+const column = {
+  grid: `(${content} - clamp(1.25rem, 2.5vw, 2rem)) / 2`,
+  lead: `(${content} - clamp(2rem, 5vw, 5rem)) * 3 / 5`,
+  index: `(${content} - clamp(1.5rem, 3vw, 2.75rem)) * 7 / 12`,
+}[layout];
+function sizes(fraction: number) {
+  const slot = (width: string) => `calc((${width} - 2px) * ${fraction})`;
+  return `(max-width: 900px) ${slot(content)}, ${slot(column)}`;
+}
 ---
 
 <span class="portfolio-cover" data-theme={builtIn ? project.slug : undefined} aria-hidden="true">
   {image ? (
     <span class="portfolio-cover__web">
-      <img src={image} srcset={imageSrcSet(image)} sizes={sizes} alt=""
+      <img src={image} srcset={imageSrcSet(image)} sizes={sizes(mobile ? 0.77 : builtIn ? 0.84 : 1)} alt=""
         width="1200" height="675" loading={eager ? "eager" : "lazy"}
         fetchpriority={eager ? "high" : undefined} decoding="async" />
     </span>
   ) : <span class="portfolio-cover__name">{project.title}</span>}
   {mobile && (
     <img class="portfolio-cover__app" src={mobile.src} srcset={mobile.srcset}
-      sizes="(max-width: 900px) 20vw, 180px" alt="" width={mobile.width} height={mobile.height}
+      sizes={sizes(0.2)} alt="" width={mobile.width} height={mobile.height}
       loading={eager ? "eager" : "lazy"} decoding="async" />
   )}
 </span>
@@ -36,9 +48,19 @@ const mobile = builtIn && project.slug === "barber" && screens?.find(screen => s
     place-items: center;
     width: 100%;
     aspect-ratio: 16 / 9;
+    --cover-unit: 1cqw;
     container-type: inline-size;
     background: var(--cream-2);
     overflow: hidden;
+  }
+
+  /* The mobile cover fills the single column. Avoid a container layout
+     pass just to scale decorative details before the first paint. */
+  @media (max-width: 900px) {
+    .portfolio-cover {
+      container-type: normal;
+      --cover-unit: calc((100vw - 2 * var(--gutter) - 2px) / 100);
+    }
   }
 
   [data-theme="boyaci"] { background: #ecdedb; }
@@ -52,20 +74,20 @@ const mobile = builtIn && project.slug === "barber" && screens?.find(screen => s
 
   [data-theme] .portfolio-cover__web {
     width: 84%;
-    border-radius: 0.9cqw;
+    border-radius: calc(0.9 * var(--cover-unit));
     overflow: hidden;
     background: #fff;
-    box-shadow: 0 1.4cqw 3cqw #001e171a, 0 0 0 1px #001e1714;
+    box-shadow: 0 calc(1.4 * var(--cover-unit)) calc(3 * var(--cover-unit)) #001e171a, 0 0 0 1px #001e1714;
   }
 
   [data-theme] .portfolio-cover__web::before {
     content: "";
     display: block;
-    height: 2.8cqw;
-    background: radial-gradient(circle, #acb3b1 0.34cqw, transparent 0.4cqw)
-      left center / 1.4cqw 100% repeat-x;
-    margin-left: 1cqw;
-    width: 4.2cqw;
+    height: calc(2.8 * var(--cover-unit));
+    background: radial-gradient(circle, #acb3b1 calc(0.34 * var(--cover-unit)), transparent calc(0.4 * var(--cover-unit)))
+      left center / calc(1.4 * var(--cover-unit)) 100% repeat-x;
+    margin-left: var(--cover-unit);
+    width: calc(4.2 * var(--cover-unit));
   }
 
   .portfolio-cover .portfolio-cover__web img {
@@ -89,12 +111,12 @@ const mobile = builtIn && project.slug === "barber" && screens?.find(screen => s
     width: 20%;
     height: auto;
     aspect-ratio: 600 / 1298;
-    border-radius: 2.5cqw;
-    box-shadow: 0 0 0 0.45cqw var(--ink), 0 1.4cqw 3cqw #001e1726;
+    border-radius: calc(2.5 * var(--cover-unit));
+    box-shadow: 0 0 0 calc(0.45 * var(--cover-unit)) var(--ink), 0 calc(1.4 * var(--cover-unit)) calc(3 * var(--cover-unit)) #001e1726;
   }
 
   .portfolio-cover__name {
-    font-size: 7cqw;
+    font-size: calc(7 * var(--cover-unit));
     max-width: 85%;
     overflow-wrap: anywhere;
   }
