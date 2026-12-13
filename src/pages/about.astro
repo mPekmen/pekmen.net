@@ -88,36 +88,42 @@ const lang = langOf(Astro);
       </div>
 
       <div class="about-copy">
+        <h2><L10n en="What I like working on" tr="Nelerle uğraşıyorum?" de="Was mich beschäftigt" /></h2>
         <p>
           <L10n
-            en="I work on both the interface and the servers behind it. I pay particular attention to small files, clear structure and ease of maintenance."
-            tr="Hem arayüzü hem de arkasındaki sunucuları tasarlıyorum. Dosya boyutlarını küçük tutmaya ve kodu anlaşılır yazmaya özen gösteriyorum."
-            de="Ich entwickle Benutzeroberflächen und betreue die Server dahinter. Dabei achte ich auf kleine Dateien, eine klare Struktur und einfache Wartung."
+            en="I like following a request from the browser all the way to the server. On this site, that means keeping the HTML small, checking how the pages work on a phone and figuring out what happens when two people try to book the same time."
+            tr="Bir isteğin tarayıcıdan sunucuya kadar nasıl ilerlediğini takip etmeyi seviyorum. Bu sitede bazen telefona ne kadar HTML gönderdiğime bakıyorum, bazen de iki kişi aynı saati seçerse randevu sisteminin ne yapacağını test ediyorum."
+            de="Ich verfolge gern den Weg einer Anfrage vom Browser bis zum Server. Auf dieser Website prüfe ich zum Beispiel, wie viel HTML ein Handy lädt und was passiert, wenn zwei Personen denselben Termin buchen wollen."
+          />
+        </p>
+        <p>
+          <L10n
+            en="I also spend time on Linux servers, Docker and DNS. Away from the keyboard I ride a motorcycle and write about what I learn on the road."
+            tr="Altyapı tarafında Linux sunucuları, Docker ve DNS ile uğraşıyorum. Bilgisayarın başından kalkınca motosiklete biniyor, yolda öğrendiklerimi de ara sıra yazıyorum."
+            de="Außerdem beschäftige ich mich mit Linux-Servern, Docker und DNS. Abseits des Rechners fahre ich Motorrad und schreibe gelegentlich über meine Erfahrungen unterwegs."
           />
         </p>
 
+        <h2><L10n en="Open source" tr="Açık kaynak" de="Open Source" /></h2>
         <p>
           <L10n
-            en="My work sits between product and infrastructure. I’ve built a salon booking platform, a site for a local painter and this portfolio. In each project, I try to make the main task easy for visitors and keep the site simple to run."
-            tr="Ürün tasarımı ve altyapı üzerinde çalışıyorum. Bir salon randevu platformu, yerel bir boyacı için bir site ve bu portfolyoyu geliştirdim. Her projede ziyaretçinin aradığına kolayca ulaşmasına ve sitenin bakımının kolay olmasına odaklanıyorum."
-            de="Ich arbeite an Produkten und ihrer Infrastruktur. Dazu gehören eine Buchungsplattform für Salons, eine Website für einen lokalen Maler und dieses Portfolio. Die wichtigsten Aufgaben sollen für Besucher einfach sein, und die Website soll sich leicht betreiben lassen."
+            en="I’ve proposed changes to how Supabase builds documentation on Windows and how typeshed describes a pySerial search parameter. Each link leads to the discussion and current review status."
+            tr="Supabase belgelerinin Windows’ta derlenmesi ve typeshed’de bir pySerial arama parametresinin türü üzerine değişiklikler önerdim. İnceleme sürecini ve güncel durumu ilgili bağlantılardan takip edebilirsiniz."
+            de="Ich habe Änderungen am Windows-Build der Supabase-Dokumentation und am Typ eines pySerial-Suchparameters in typeshed vorgeschlagen. Die Diskussion und den aktuellen Stand gibt es jeweils auf GitHub."
           />
         </p>
-
-        <p>
-          <L10n
-            en="If you want to talk about a project, the fastest route is email. You can also see selected work or book a short call."
-            tr="Bir proje hakkında konuşmak isterseniz en hızlı yol e-posta. Seçili projelere bakabilir veya kısa bir görüşme ayarlayabilirsiniz."
-            de="Wenn Sie über ein Projekt sprechen möchten, ist E-Mail der schnellste Weg. Sie können sich auch ausgewählte Arbeiten ansehen oder ein kurzes Gespräch buchen."
-          />
-        </p>
-
-        <p>
-          <a class="text-link" href="https://github.com/search?q=author%3AmPekmen+is%3Apublic+-user%3AmPekmen&type=pullrequests">
-            <L10n en="My pull requests to other repositories" tr="Diğer projelere gönderdiğim katkı önerileri" de="Meine Pull Requests für andere Projekte" />
-            <IconArrow />
+        <div class="about-links">
+          <a class="text-link" href="https://github.com/supabase/supabase/pull/55047">Supabase #55047 <IconArrow /></a>
+          <a class="text-link" href="https://github.com/python/typeshed/pull/17128">typeshed #17128 <IconArrow /></a>
+        </div>
+        <div class="about-links">
+          <a class="text-link" href="https://github.com/search?q=author%3AmPekmen+is%3Apr+is%3Apublic+-user%3AmPekmen+is%3Aopen&type=pullrequests">
+            <L10n en="Open PRs" tr="Açık PR’lar" de="Offene PRs" /><IconArrow />
           </a>
-        </p>
+          <a class="text-link" href="https://github.com/search?q=author%3AmPekmen+is%3Apr+is%3Apublic+-user%3AmPekmen+is%3Amerged&type=pullrequests">
+            <L10n en="Filter by merged status" tr="Birleştirilenleri filtrele" de="Nach integrierten PRs filtern" /><IconArrow />
+          </a>
+        </div>
 
         <div class="about-links">
           <a class="text-link" href={localePath(lang, "/projects/")}>
@@ -143,6 +149,18 @@ const lang = langOf(Astro);
     display: grid;
     gap: 1.25rem;
     max-width: 62ch;
+  }
+
+  .about-copy h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    letter-spacing: -0.04em;
+  }
+
+  .about-copy p + h2,
+  .about-links:last-child {
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+    margin-top: 1rem;
   }
 
   .about-copy p {

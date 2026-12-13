@@ -4,17 +4,18 @@ import L10n from "../../components/L10n.astro";
 import IconArrow from "../../components/IconArrow.astro";
 import SignatureMark from "../../components/SignatureMark.astro";
 import ProjectLinks from "../../components/ProjectLinks.astro";
-import { imageSrcSet } from "../../data/images";
+import PortfolioCover from "../../components/PortfolioCover.astro";
+import { portfolioOrder } from "../../data/projects";
 import { publicProjects } from "../../server/studio-content";
 import { site } from "../../data/site";
 import { langOf, localePath } from "../../i18n/locale";
 import "../../styles/showcase.css";
 
-const projects = await publicProjects(Astro.locals.studioMessages);
+const projects = portfolioOrder(await publicProjects(Astro.locals.studioMessages));
 const lang = langOf(Astro);
 const total = String(projects.length).padStart(2, "0");
 const sortedYears = projects.map((project) => project.year).sort();
-const years = `${sortedYears[0]}–${sortedYears.at(-1)}`;
+const years = sortedYears[0] === sortedYears.at(-1) ? sortedYears[0] : `${sortedYears[0]}–${sortedYears.at(-1)}`;
 ---
 
 <BaseLayout
@@ -67,19 +68,8 @@ const years = `${sortedYears[0]}–${sortedYears.at(-1)}`;
             </div>
 
             <div class="plate__media">
-              {project.image && (
-                <img
-                  src={project.image}
-                  srcset={imageSrcSet(project.image)}
-                  sizes="(min-width: 1000px) min(58vw, 840px), 100vw"
-                  alt=""
-                  width="1200"
-                  height="675"
-                  loading={project.index === "01" ? "eager" : "lazy"}
-                  fetchpriority={project.index === "01" ? "high" : undefined}
-                  decoding="async"
-                />
-              )}
+              <PortfolioCover {project} eager={project.index === "01"}
+                sizes="(min-width: 901px) min(58vw, 840px), 100vw" />
             </div>
 
             <div class="plate__rail">

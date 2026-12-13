@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import L10n from "../components/L10n.astro";
 import IconArrow from "../components/IconArrow.astro";
+import { portfolioOrder } from "../data/projects";
 import WorkCard from "../components/WorkCard.astro";
 import HomeHero from "../components/HomeHero.astro";
 import { formatPostDate } from "../data/posts";
@@ -12,7 +13,7 @@ import "../styles/showcase.css";
 const projects = await publicProjects(Astro.locals.studioMessages);
 const posts = await publicPosts(Astro.locals.studioMessages);
 const lang = langOf(Astro);
-const selected = projects.slice(0, 4);
+const selected = portfolioOrder(projects).slice(0, 4);
 const latestPosts = posts.slice(0, 3);
 
 const dateProps = (iso: string) => ({
@@ -32,29 +33,30 @@ const dateProps = (iso: string) => ({
 >
   <HomeHero {projects} />
 
-  <section class="section section--cream" id="work">
-    <div class="container">
-      <div class="section-head">
-        <span class="label">
-          (01) <L10n en="Selected work" tr="Seçili projeler" de="Ausgewählte Projekte" />
-        </span>
-        <h2 class="section-head__title">
-          <L10n en="Things I've built." tr="Yaptıklarım." de="Meine Projekte." />
-        </h2>
-        <div class="section-head__aside">
-          <a class="text-link" href={localePath(lang, "/projects")}>
-            <L10n en="All projects" tr="Tüm projeler" de="Alle Projekte" />
-            <IconArrow direction="right" />
-          </a>
+  {selected.length > 0 && (
+    <section class="section section--cream" id="work">
+      <div class="container">
+        <div class="section-head">
+          <span class="label">
+            (01) <L10n en="Selected work" tr="Seçili projeler" de="Ausgewählte Projekte" />
+          </span>
+          <h2 class="section-head__title">
+            <L10n en="Things I've built." tr="Yaptıklarım." de="Meine Projekte." />
+          </h2>
+          <div class="section-head__aside">
+            <a class="text-link" href={localePath(lang, "/projects")}>
+              <L10n en="All projects" tr="Tüm projeler" de="Alle Projekte" />
+              <IconArrow direction="right" />
+            </a>
+          </div>
+        </div>
+
+        <div class="work-grid">
+          {selected.map((project) => <WorkCard project={project} />)}
         </div>
       </div>
-
-      <div class="work-grid">
-        {selected.map((project) => <WorkCard project={project} />)}
-      </div>
-    </div>
-  </section>
-
+    </section>
+  )}
 
   {latestPosts.length > 0 && (
   <section class="section section--cream blog-teaser" id="writing">

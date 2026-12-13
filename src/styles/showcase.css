@@ -15,19 +15,33 @@
 .project-plate .plate__media {
   aspect-ratio: auto;
   align-self: start;
-  padding: clamp(0.3rem, 0.85vw, 0.8rem);
 }
 
-.project-plate .plate__media img {
-  display: block;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
+.work-card__tools {
+  margin-top: 0.65rem;
+  color: var(--green);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
 }
 
-.work-card__media img { object-fit: contain; }
-.work-card:hover .work-card__media img,
-.project-plate .plate__media:hover img { transform: none; }
+@media (min-width: 901px) {
+  /* Let an odd collection lead with a wide editorial row. */
+  .work-card:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .work-card:first-child:nth-last-child(odd) .work-card__title {
+    font-size: clamp(2.5rem, 4vw, 4rem);
+  }
+
+  .work-card:first-child:nth-last-child(odd) .work-card__body {
+    gap: 1rem;
+  }
+}
 
 .project-plate .plate__rail {
   justify-content: center;

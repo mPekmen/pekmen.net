@@ -2,7 +2,7 @@
 import L10n from "./L10n.astro";
 import IconArrow from "./IconArrow.astro";
 import type { Project } from "../data/projects";
-import { imageSrcSet } from "../data/images";
+import PortfolioCover from "./PortfolioCover.astro";
 import { langOf, localePath } from "../i18n/locale";
 
 interface Props {
@@ -11,30 +11,20 @@ interface Props {
 
 const { project } = Astro.props;
 const lang = langOf(Astro);
-const description = project.short ?? project.summary;
+const featured = project.slug === "barber" && !project.archived;
+const description = featured ? project.summary : project.short ?? project.summary;
 ---
 
 <a class="work-card" href={localePath(lang, `/projects/${project.slug}/`)}>
   <span class="work-card__media">
-    {project.image && (
-      <img
-        src={project.image}
-        srcset={imageSrcSet(project.image)}
-        sizes="(min-width: 900px) min(46vw, 710px), 100vw"
-        alt=""
-        width="1200"
-        height="675"
-        loading="lazy"
-        decoding="async"
-      />
-    )}
-    <span class="work-card__index" aria-hidden="true">{project.index}</span>
+    <PortfolioCover {project} sizes="(min-width: 901px) min(60vw, 900px), 100vw" />
   </span>
 
   <span class="work-card__body">
     <span class="work-card__meta">
       <span class="work-card__role">
-        <L10n {...project.category} />
+        <span class="work-card__index" aria-hidden="true">({project.index})</span>
+        {featured ? <L10n en="Featured project" tr="Öne çıkan proje" de="Ausgewähltes Projekt" /> : <L10n {...project.category} />}
       </span>
       <time class="work-card__year" datetime={project.year}>{project.year}</time>
     </span>
@@ -49,5 +39,6 @@ const description = project.short ?? project.summary;
     <span class="work-card__text">
       <L10n en={description.en} tr={description.tr} de={description.de} />
     </span>
+    {featured && <span class="work-card__tools">{project.tags.join("  /  ")}</span>}
   </span>
 </a>

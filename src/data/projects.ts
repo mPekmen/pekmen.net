@@ -45,7 +45,7 @@ export type Project = {
 const projectList: Project[] = [
   {
     slug: "barber",
-    modified: "2026-11-06",
+    modified: "2026-12-13",
     index: "01",
     title: "BarBer",
     category: { en: "Booking platform", tr: "Randevu platformu", de: "Buchungsplattform" },
@@ -116,45 +116,45 @@ const projectList: Project[] = [
     sections: [
       {
         title: {
-          en: "Payment and appointment together",
-          tr: "Ödeme ile randevu bir arada",
-          de: "Zahlung und Termin zusammen",
+          en: "Booking and payment",
+          tr: "Randevu ve ödeme",
+          de: "Buchung und Zahlung",
         },
         body: {
-          en: "Choosing a service opens the payment step right away. When the payment goes through, that time is held for you; if it is interrupted, the slot is released again. So neither “I paid but have no appointment” nor “the time is booked but the payment is missing” can happen.",
-          tr: "Hizmeti seçtiğinde ödeme adımı hemen açılıyor. Ödeme tamamlanınca o saat senin adına ayrılıyor; yarıda kalırsa saat yeniden boşa çıkıyor. Yani “ödedim ama randevu yok” ya da “saat ayrıldı ama ödeme görünmüyor” gibi bir karışıklık olmuyor.",
-          de: "Mit der Leistungswahl öffnet sich direkt der Zahlungsschritt. Geht die Zahlung durch, ist die Zeit für dich reserviert; bricht sie ab, wird sie wieder frei. „Bezahlt, aber keinen Termin“ oder „Termin reserviert, aber keine Zahlung“ kann also nicht passieren.",
+          en: "I kept payment in the booking flow. The customer selects the salon, service and time first. PayTR handles online payment for that appointment.",
+          tr: "Ödemeyi randevu akışına dahil ettim. Müşteri önce salonu, hizmeti ve saati seçiyor. Seçilen randevunun çevrimiçi ödemesi PayTR üzerinden yapılıyor.",
+          de: "Die Zahlung ist Teil der Buchung. Zuerst wählt man Salon, Leistung und Uhrzeit. Anschließend läuft die Online-Zahlung für diesen Termin über PayTR.",
         },
       },
       {
         title: {
-          en: "You can see your place",
-          tr: "Sıranı ekrandan görüyorsun",
-          de: "Du siehst deinen Platz",
+          en: "From the map to the queue",
+          tr: "Haritadan canlı sıraya",
+          de: "Von der Karte zur Warteschlange",
         },
         body: {
-          en: "When the queue moves in the salon, your screen updates on its own — no refresh needed. You see how many people are ahead of you, and the display inside the salon shows the same number.",
-          tr: "Salonda sıra ilerledikçe telefonundaki ekran kendiliğinden güncelleniyor; sayfayı yenilemen gerekmiyor. Önünde kaç kişi olduğunu görüyorsun, salonun içindeki ekranda da aynı sıra yazıyor.",
-          de: "Bewegt sich die Warteschlange im Salon, aktualisiert sich dein Bildschirm von selbst — kein Neuladen nötig. Du siehst, wie viele vor dir dran sind, und im Salon steht dieselbe Nummer.",
+          en: "Before a visit, the map helps people find nearby salons. Once they arrive, the question changes to “When is my turn?” The queue view shows their position and updates as the line moves.",
+          tr: "Randevudan önce önemli olan, yakındaki salonları bulmak. Salona varınca soru değişiyor. “Sıram ne zaman gelecek?” Harita yerine bu aşamada canlı sıra ekranı devreye giriyor. Sıra ilerledikçe ekrandaki konum güncelleniyor.",
+          de: "Vor dem Besuch hilft die Karte bei der Suche nach einem Salon in der Nähe. Vor Ort zählt die Frage „Wann bin ich dran?“ Die Warteschlange zeigt die eigene Position und aktualisiert sich, sobald die Reihe vorrückt.",
         },
       },
       {
         title: {
-          en: "The same on phone and computer",
-          tr: "Telefonda da bilgisayarda da aynı",
-          de: "Gleich am Handy und am Rechner",
+          en: "A shared data layer",
+          tr: "Ortak veri katmanı",
+          de: "Eine gemeinsame Datenbasis",
         },
         body: {
-          en: "One app runs on the phone and in the browser, and appointments, queue and payments are kept in one place. Adding a new feature does not mean building it twice for two platforms.",
-          tr: "Uygulama hem telefonda hem tarayıcıda aynı şekilde çalışıyor; randevular, sıra ve ödemeler tek yerde tutuluyor. Yeni bir özellik eklerken aynı işi her platform için yeniden yapmak gerekmiyor.",
-          de: "Eine App läuft am Handy und im Browser; Termine, Warteschlange und Zahlungen liegen an einer Stelle. Ein neues Feature muss nicht für jede Plattform neu gebaut werden.",
+          en: "I built the mobile interface with Flutter. The web and mobile views use the same booking and queue data, stored in PostgreSQL through Supabase. This lets each screen focus on its own task.",
+          tr: "Mobil arayüzü Flutter ile geliştirdim. Web ve mobil ekranlar, Supabase üzerinden PostgreSQL’de tutulan aynı randevu ve sıra bilgilerini kullanıyor. Böylece her ekranı o anda yapılacak işe göre tasarlayabildim.",
+          de: "Die mobile Oberfläche habe ich mit Flutter entwickelt. Web und App greifen über Supabase auf dieselben Buchungs- und Warteschlangendaten in PostgreSQL zu. So konnte ich jede Ansicht auf ihre jeweilige Aufgabe zuschneiden.",
         },
       },
     ],
   },
   {
     slug: "boyaci",
-    modified: "2026-11-06",
+    modified: "2026-12-13",
     index: "02",
     title: "boyacı.net",
     category: { en: "Local business site", tr: "Yerel işletme sitesi", de: "Website für einen lokalen Betrieb" },
@@ -196,45 +196,45 @@ const projectList: Project[] = [
     sections: [
       {
         title: {
-          en: "Built for mobile browsing",
-          tr: "Telefonda gezinmeye uygun",
-          de: "Für den Aufruf am Handy gestaltet",
+          en: "A price before the first call",
+          tr: "Aramadan önce fiyatı görmek",
+          de: "Ein Preis vor dem ersten Anruf",
         },
         body: {
-          en: "The mobile layout puts prices and contact options near the top, with service photos further down the page.",
-          tr: "Mobil yerleşimde fiyatlar ve iletişim seçenekleri üstte, hizmet fotoğrafları ise sayfanın devamında yer alıyor.",
-          de: "In der mobilen Ansicht stehen Preise und Kontaktmöglichkeiten weit oben. Fotos der Arbeiten folgen weiter unten.",
+          en: "On a phone, the first screen pairs an example labour price with a contact link. The price list separates labour from materials so visitors know what to ask about before arranging a visit.",
+          tr: "Telefonda ilk ekrana örnek bir işçilik fiyatı ve iletişim bağlantısı koydum. Fiyat listesinde boya ve malzemenin ayrıca hesaplandığını belirttim. Böylece ziyaretçi keşif istemeden önce hangi bedeli karşılaştırdığını biliyor.",
+          de: "Auf dem Handy stehen ein Beispielpreis für die Arbeit und der Kontaktlink am Anfang. Die Preisliste erklärt, dass Farbe und Material extra kosten. Das erleichtert den Vergleich vor einer Besichtigung.",
         },
       },
       {
         title: {
-          en: "Clear local search information",
-          tr: "Yerel arama için açık bilgiler",
-          de: "Klare Angaben für die lokale Suche",
+          en: "Local context",
+          tr: "Hizmet alanı",
+          de: "Einsatzgebiet",
         },
         body: {
-          en: "The page title and description name the painting service and its location so visitors can tell whether the business serves their area.",
-          tr: "Sayfa başlığı ve açıklaması, ziyaretçilerin işletmenin kendi bölgelerine hizmet verip vermediğini anlayabilmesi için boya hizmetini ve konumu belirtiyor.",
-          de: "Seitentitel und Beschreibung nennen die Malerleistung und den Ort. So erkennen Besucher, ob der Betrieb in ihrer Gegend arbeitet.",
+          en: "I included Maltepe and the Asian side of Istanbul in the page title. The service area section gives visitors the details they need to check whether their neighbourhood is covered.",
+          tr: "Başlıkta Maltepe ve İstanbul’un Anadolu Yakası bilgisine yer verdim. Ziyaretçi, hizmet bölgeleri bölümünden kendi semtine hizmet verilip verilmediğini kontrol edebiliyor.",
+          de: "Im Seitentitel stehen Maltepe und die asiatische Seite Istanbuls. Im Abschnitt zum Einsatzgebiet können Besucher nachsehen, ob ihr Stadtteil dazugehört.",
         },
       },
       {
         title: {
-          en: "One thumb is enough",
-          tr: "Telefonla tek elle",
-          de: "Eine Hand reicht",
+          en: "One page, direct links",
+          tr: "Tek sayfada doğrudan erişim",
+          de: "Direkte Wege auf einer Seite",
         },
         body: {
-          en: "This is not a one-page business card: services, prices, gallery and contact each have their own place. The menu and the call button sit where a thumb reaches without stretching.",
-          tr: "Site tek sayfalık bir kartvizit değil: hizmetler, fiyatlar, galeri ve iletişim ayrı ayrı duruyor. Menü ve “ara” butonu başparmağın uzanmadan ulaştığı yerde.",
-          de: "Das ist keine einseitige Visitenkarte: Leistungen, Preise, Galerie und Kontakt haben jeweils ihren Platz. Menü und Anruf-Button liegen dort, wo der Daumen sie ohne Strecken erreicht.",
+          en: "I used Astro and TypeScript for the site. The navigation links directly to services, prices and photos. Visitors can open WhatsApp from the price list without copying a number or filling out a form.",
+          tr: "Siteyi Astro ve TypeScript ile geliştirdim. Menüden hizmetlere, fiyatlara ve fotoğraflara doğrudan ulaşılabiliyor. Fiyat listesinden WhatsApp’a geçmek için numara kopyalamak veya form doldurmak gerekmiyor.",
+          de: "Die Seite ist mit Astro und TypeScript gebaut. Das Menü führt direkt zu Leistungen, Preisen und Fotos. Von der Preisliste aus lässt sich WhatsApp öffnen, ohne eine Nummer zu kopieren oder ein Formular auszufüllen.",
         },
       },
     ],
   },
   {
     slug: "pekmen-net",
-    modified: "2026-11-06",
+    modified: "2026-12-13",
     index: "03",
     title: "pekmen.net",
     category: { en: "Personal portfolio", tr: "Kişisel portfolyo", de: "Persönliches Portfolio" },
@@ -250,9 +250,9 @@ const projectList: Project[] = [
       de: "Diese Seite: Schweizer Raster, zwei Farben und so wenig JavaScript wie möglich. Gebaut mit Astro.",
     },
     short: {
-      en: "This portfolio: two colours, minimal JavaScript, built with Astro.",
-      tr: "Bu portfolyo: iki renk, minimum JavaScript, Astro ile.",
-      de: "Dieses Portfolio: zwei Farben, minimales JavaScript, mit Astro.",
+      en: "My personal site and writing archive in three languages, built with Astro.",
+      tr: "Astro ile geliştirdiğim üç dilli kişisel site ve yazı arşivi.",
+      de: "Meine dreisprachige Website mit Beitragsarchiv, gebaut mit Astro.",
     },
     tagline: {
       en: "This is my corner: one grid, two colours, nothing extra.",
@@ -268,47 +268,47 @@ const projectList: Project[] = [
     live: "https://pekmen.net",
     image: "/projects/pekmen-net.webp",
     imageAlt: {
-      en: "An earlier Pekmen portfolio homepage with its cream background and green typography",
-      tr: "Krem zemin ve yeşil tipografiyle Pekmen portfolyosunun önceki ana sayfası",
-      de: "Eine frühere Pekmen-Startseite mit cremefarbenem Hintergrund und grüner Typografie",
+      en: "Pekmen’s homepage with a green signature panel and the latest project",
+      tr: "Yeşil imza kartı ve son projeyle Pekmen ana sayfası",
+      de: "Pekmens Startseite mit grüner Signaturkarte und dem neuesten Projekt",
     },
-    imageCaption: { en: "Earlier portfolio homepage", tr: "Portfolyonun önceki ana sayfası", de: "Frühere Portfolio-Startseite" },
+    imageCaption: { en: "Portfolio homepage", tr: "Portfolyonun ana sayfası", de: "Portfolio-Startseite" },
     domain: "pekmen.net",
     sections: [
       {
         title: {
-          en: "Two colours are enough",
-          tr: "İki renk yetiyor",
-          de: "Zwei Farben reichen",
+          en: "Rendering the portfolio",
+          tr: "Portfolyonun oluşturulması",
+          de: "Wie die Seiten entstehen",
         },
         body: {
-          en: "Green and cream carry the whole interface. Order comes from size, weight and thin rules — not from shadow, gradients or ornament.",
-          tr: "Yeşil ve krem bütün arayüzü taşıyor. Sıralama büyüklükten, kalınlıktan ve ince çizgilerden geliyor; gölge, gradyan ya da süs yok.",
-          de: "Grün und Creme tragen die ganze Oberfläche. Ordnung entsteht aus Größe, Gewicht und feinen Linien — nicht aus Schatten, Verläufen oder Schmuck.",
+          en: "Astro renders each public page on the server. Project descriptions and article text arrive as HTML. The mobile menu and appointment picker use JavaScript for interaction.",
+          tr: "Astro, sayfaları sunucuda oluşturuyor. Proje açıklamaları ve yazılar tarayıcıya HTML olarak geliyor. Mobil menü ve randevu saati seçimi gibi etkileşimler için JavaScript kullanıyorum.",
+          de: "Astro rendert die öffentlichen Seiten auf dem Server. Projektbeschreibungen und Beiträge kommen als HTML im Browser an. Für das mobile Menü und die Terminwahl nutze ich JavaScript.",
         },
       },
       {
         title: {
-          en: "A shareable link for each language",
-          tr: "Her dil için paylaşılabilir adres",
-          de: "Ein teilbarer Link pro Sprache",
+          en: "Three languages, one project",
+          tr: "Üç dil, tek proje",
+          de: "Drei Sprachen, ein Projekt",
         },
         body: {
-          en: "English, Turkish and German each have their own addresses. The language switch takes you to the same page in the selected language.",
-          tr: "İngilizce, Türkçe ve Almanca ayrı adreslere sahip. Dil seçici, bulunduğun sayfanın seçtiğin dildeki sürümüne götürüyor.",
-          de: "Englisch, Türkisch und Deutsch haben eigene Adressen. Die Sprachauswahl öffnet dieselbe Seite in der gewählten Sprache.",
+          en: "Each project has a single slug. The language switch keeps that slug and changes the URL prefix. The same routing logic generates canonical links and language alternatives for the sitemap.",
+          tr: "Her projenin üç dilde de aynı kalan bir adres parçası var. Dil değiştiğinde yalnızca adresin başındaki dil kodu değişiyor. Sayfanın canonical bağlantısını ve site haritasındaki dil seçeneklerini aynı kurallarla oluşturuyorum.",
+          de: "Jedes Projekt hat in allen drei Sprachen denselben URL-Namen. Beim Sprachwechsel ändert sich nur das Sprachpräfix. Dieselben Regeln erzeugen die kanonische Adresse und die Sprachvarianten in der Sitemap.",
         },
       },
       {
         title: {
-          en: "Nothing unnecessary",
-          tr: "Gereksiz hiçbir şey yok",
-          de: "Nichts Überflüssiges",
+          en: "From draft to publication",
+          tr: "Taslaktan yayına",
+          de: "Vom Entwurf zur Veröffentlichung",
         },
         body: {
-          en: "Astro renders the public pages on the server. JavaScript supports interactive parts like the mobile menu and the appointment form.",
-          tr: "Astro, ziyaretçiye açık sayfaları sunucuda hazırlıyor. JavaScript mobil menü ve randevu formu gibi etkileşimli bölümlerde kullanılıyor.",
-          de: "Astro rendert die öffentlichen Seiten auf dem Server. JavaScript unterstützt interaktive Bereiche wie das mobile Menü und das Terminformular.",
+          en: "I edit content in Studio. A published version takes precedence over the source text, while drafts stay private. A revision check prevents an older editing session from overwriting a newer save.",
+          tr: "İçeriği Studio’da düzenliyorum. Yayımlanmış bir sürüm varsa sayfa onu kullanıyor, taslaklar ise ziyaretçilere gösterilmiyor. Sürüm kontrolü, eski bir sekmeden yapılan kaydın daha yeni bir düzenlemeyi ezmesini önlüyor.",
+          de: "Ich bearbeite die Inhalte in Studio. Eine veröffentlichte Fassung hat Vorrang vor dem Text im Quellcode. Entwürfe bleiben intern. Eine Versionsprüfung verhindert, dass ein älterer Tab neuere Änderungen überschreibt.",
         },
       },
     ],
@@ -322,6 +322,13 @@ export const projects: Project[] = projectList
     ...project,
     index: String(position + 1).padStart(2, "0"),
   }));
+
+/** Feature the active app without changing Studio order or the latest-work panel. */
+export function portfolioOrder(items: Project[]): Project[] {
+  const featured = items.find(item => item.slug === "barber" && !item.archived);
+  const ordered = featured ? [featured, ...items.filter(item => item !== featured)] : items;
+  return ordered.map((item, i) => ({ ...item, index: String(i + 1).padStart(2, "0") }));
+}
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);
