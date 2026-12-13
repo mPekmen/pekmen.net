@@ -33,6 +33,14 @@ export async function contentRow(db: StudioDatabase, kind: ContentKind, slug: st
     .bind(kind, slug).first<ContentRow>();
 }
 
+// Project legacy display names onto public copy only. Preserve drafts, keys, URLs and media paths.
+function displayCopy<T>(json: string): T {
+  return JSON.parse(json, (key, value) => {
+    if (typeof value !== "string" || /^(slug|live|repo|appStore|playStore|src|srcset|image|domain)$/.test(key)) return value;
+    return value.replace(/\bMert\s+Pekmen\b/gi, "Pekmen");
+  });
+}
+
 async function published<T extends { slug: string }>(db: StudioDatabase | undefined, kind: "project" | "post", source: T[]) {
   if (!db) return source;
   const items = new Map(source.map((item) => [item.slug, item]));
@@ -41,7 +49,12 @@ async function published<T extends { slug: string }>(db: StudioDatabase | undefi
   ).bind(kind).all<Pick<ContentRow, "slug" | "published" | "hidden">>();
   for (const row of results) {
     if (row.hidden) items.delete(row.slug);
-    else if (row.published) items.set(row.slug, JSON.parse(row.published) as T);
+    else if (row.published) {
+      // Studio revisions are UUIDs, not dates. Never inherit a source date for an override.
+      const item = displayCopy<T & { modified?: string }>(row.published);
+      delete item.modified;
+      items.set(row.slug, item);
+    }
   }
   return [...items.values()];
 }
@@ -59,7 +72,7 @@ export async function publicPosts(db?: StudioDatabase) {
 export async function publicIntro(db?: StudioDatabase): Promise<Localized> {
   if (!db) return siteIntro;
   const row = await contentRow(db, "site", "home");
-  return row?.published ? JSON.parse(row.published) as Localized : siteIntro;
+  return row?.published ? displayCopy<Localized>(row.published) : siteIntro;
 }
 
 function field(form: FormData, name: string, max: number, required = true) {

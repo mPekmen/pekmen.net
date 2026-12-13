@@ -3,6 +3,7 @@ import { env } from "cloudflare:workers";
 import type { APIContext, MiddlewareNext } from "astro";
 import { DEFAULT_LANG, isLang } from "./i18n/languages";
 import { normalisePath } from "./i18n/locale";
+import { pageRedirect } from "./server/page-redirect";
 import type { StudioDatabase } from "./server/studio-messages";
 import { site } from "./data/site";
 
@@ -12,17 +13,6 @@ import { site } from "./data/site";
  * locale from `Astro.locals.lang`, so localized requests are rewritten to the
  * unprefixed route without changing the address in the browser.
  */
-
-/** Pages that were merged into other routes and have no direct replacement. */
-const LEGACY_PAGES = new Map<string, string>([["lab", "/"]]);
-
-/** Posts that were removed; the blog index is the closest replacement. */
-const REMOVED_POSTS = new Set(["az-javascript", "tek-kisilik-ekip", "sessiz-arayuz"]);
-
-/** Posts whose slug changed; the old URL keeps pointing at the new one. */
-const RENAMED_POSTS = new Map<string, string>([
-  ["cfmoto-450sr-10000-km", "cfmoto-450sr-25854-km"],
-]);
 
 /** Language-neutral routes that must never receive a locale prefix. */
 const NEUTRAL_ROUTES = new Set(["api", "admin", "studio"]);
@@ -48,13 +38,16 @@ const SECURITY_HEADERS: Record<string, string> = {
 };
 
 function redirectTo(pathname: string, search: string, origin: string): Response {
+  const location = new URL(origin);
+  location.pathname = pathname;
+  location.search = search;
   return new Response(null, {
     status: 301,
-    headers: { Location: new URL(`${pathname}${search}`, origin).toString() },
+    headers: { Location: location.href },
   });
 }
 
-function handle(context: APIContext, next: MiddlewareNext): Response | Promise<Response> {
+async function handle(context: APIContext, next: MiddlewareNext): Promise<Response> {
   const { pathname, search, origin } = context.url;
   const segments = pathname.split("/").filter(Boolean);
 
@@ -75,58 +68,21 @@ function handle(context: APIContext, next: MiddlewareNext): Response | Promise<R
   }
   if (NEUTRAL_ROUTES.has(first!)) return next();
 
-  let target = locale ? rest : segments;
-  let moved = false;
-
-  // API and Studio URLs do not use the public locale prefixes.
-  if (locale && NEUTRAL_ROUTES.has(target[0]!)) {
-    return redirectTo(`/${rest.join("/")}`, search, origin);
+  if (locale && NEUTRAL_ROUTES.has(rest[0]!)) {
+    return redirectTo("/" + rest.join("/"), search, origin);
   }
 
-  if (target.length > 0 && LEGACY_PAGES.has(target[0]!)) {
-    const replacement = LEGACY_PAGES.get(target[0]!)!;
-    target = replacement === "/" ? [] : [replacement];
-    moved = true;
-  }
-
-  // Tag archives were dropped; the blog index is the closest replacement.
-  if (target[0] === "blog" && target[1] === "tag") {
-    target = ["blog"];
-    moved = true;
-  }
-
-  // Renamed posts keep their old URL working.
-  if (target[0] === "blog" && target[1] && RENAMED_POSTS.has(target[1])) {
-    target = ["blog", RENAMED_POSTS.get(target[1])!];
-    moved = true;
-  }
-
-  // Removed posts keep their URLs working by pointing at the blog index.
-  if (target[0] === "blog" && target[1] && REMOVED_POSTS.has(target[1])) {
-    target = ["blog"];
-    moved = true;
-  }
-
-  if (moved) {
-    const prefix = locale && locale !== DEFAULT_LANG ? `/${locale}` : "";
-    return redirectTo(
-      normalisePath(`${prefix}/${target.join("/")}`),
-      search,
-      origin,
-    );
-  }
-
-  // `/en/...` is not canonical — English is served without a prefix.
-  if (locale === DEFAULT_LANG) {
-    return redirectTo(normalisePath(`/${target.join("/")}`), search, origin);
-  }
-
+  const path = "/" + neutralPath.join("/");
+  const destination = await pageRedirect(
+    context.request.method, pathname, locale ?? DEFAULT_LANG, path, context.locals.studioMessages,
+  );
+  if (destination) return redirectTo(destination, search, origin);
   if (!locale) return next();
 
   // Render the unprefixed page at the localized URL.
   context.locals.lang = locale;
   return context.rewrite(
-    new URL(`${normalisePath(`/${rest.join("/")}`)}${search}`, origin),
+    new URL(normalisePath(path) + search, origin),
   );
 }
 

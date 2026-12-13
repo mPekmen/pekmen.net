@@ -11,7 +11,7 @@ export const GET: APIRoute = async ({ locals }) => {
   const projects = await publicProjects(locals.studioMessages);
   const posts = await publicPosts(locals.studioMessages);
   const base = site.url.replace(/\/$/, "");
-  const paths = [
+  const fixed = [
     "/",
     "/about/",
     "/projects/",
@@ -20,12 +20,15 @@ export const GET: APIRoute = async ({ locals }) => {
     "/appointment/",
     "/privacy/",
     "/terms/",
-    ...projects.map((project) => `/projects/${project.slug}/`),
-    ...posts.map((post) => `/blog/${post.slug}/`),
+  ];
+  const paths = [
+    ...fixed.map(path => ({ path, modified: undefined })),
+    ...projects.map(project => ({ path: "/projects/" + project.slug + "/", modified: project.modified })),
+    ...posts.map(post => ({ path: "/blog/" + post.slug + "/", modified: post.modified })),
   ];
 
-  const urls = paths.flatMap((path) => {
-    const priority = path === "/" ? "1.0" : path === "/about/" ? "0.8" : "0.7";
+  const urls = paths.flatMap(({ path, modified }) => {
+    const lastmod = modified ? "\n    <lastmod>" + modified + "</lastmod>" : "";
     const alternates = [
       ...LANGS.map(
         (lang) =>
@@ -36,7 +39,7 @@ export const GET: APIRoute = async ({ locals }) => {
 
     return LANGS.map(
       (lang) =>
-        `  <url>\n    <loc>${base}${localePath(lang, path)}</loc>\n${alternates}\n    <changefreq>monthly</changefreq>\n    <priority>${priority}</priority>\n  </url>`,
+        `  <url>\n    <loc>${base}${localePath(lang, path)}</loc>${lastmod}\n${alternates}\n  </url>`,
     );
   }).join("\n");
 

@@ -18,6 +18,7 @@ export type ProjectScreen = {
 
 export type Project = {
   slug: string;
+  modified?: string;
   index: string;
   title: string;
   category: Localized;
@@ -44,6 +45,7 @@ export type Project = {
 const projectList: Project[] = [
   {
     slug: "barber",
+    modified: "2026-11-06",
     index: "01",
     title: "BarBer",
     category: { en: "Booking platform", tr: "Randevu platformu", de: "Buchungsplattform" },
@@ -152,6 +154,7 @@ const projectList: Project[] = [
   },
   {
     slug: "boyaci",
+    modified: "2026-11-06",
     index: "02",
     title: "boyacı.net",
     category: { en: "Local business site", tr: "Yerel işletme sitesi", de: "Website für einen lokalen Betrieb" },
@@ -231,6 +234,7 @@ const projectList: Project[] = [
   },
   {
     slug: "pekmen-net",
+    modified: "2026-11-06",
     index: "03",
     title: "pekmen.net",
     category: { en: "Personal portfolio", tr: "Kişisel portfolyo", de: "Persönliches Portfolio" },

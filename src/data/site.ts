@@ -1,6 +1,5 @@
 export const site = {
   name: "Pekmen",
-  fullName: "Mert Pekmen",
   url: "https://pekmen.net",
   email: "contact@pekmen.net",
   location: "Istanbul, Türkiye",

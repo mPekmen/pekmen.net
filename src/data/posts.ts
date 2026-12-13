@@ -2,6 +2,7 @@ export type Localized = { en: string; tr: string; de: string };
 
 export type Post = {
   slug: string;
+  modified?: string;
   date: string;
   readingMinutes: number;
   tags: string[];
@@ -13,6 +14,7 @@ export type Post = {
 export const posts: Post[] = [
   {
     slug: "cfmoto-450sr-25854-km",
+    modified: "2026-11-06",
     date: "2026-10-31",
     readingMinutes: 7,
     tags: ["Motorcycle", "CFMoto 450SR", "Ownership"],
