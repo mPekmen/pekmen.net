@@ -21,7 +21,7 @@ const search = Astro.url.search;
         href={localePath(lang, target) + search}
         hreflang={lang}
         lang={lang}
-        aria-label={LANG_LABELS[lang]}
+        aria-label={`${lang.toUpperCase()} — ${LANG_LABELS[lang]}`}
         aria-current={lang === active ? "true" : undefined}
       >
         {lang.toUpperCase()}

@@ -18,21 +18,21 @@ const dateProps = (iso: string) => ({
 ---
 
 <BaseLayout
-  title="Writing — Pekmen"
-  titleTr="Yazılar — Pekmen"
-  titleDe="Notizen — Pekmen"
-  description="Notes by Pekmen on software, systems and the machines in between."
-  descriptionTr="Pekmen'in yazılım, sistemler ve aradaki makineler üzerine notları."
-  descriptionDe="Notizen von Pekmen über Software, Systeme und die Maschinen dazwischen."
+  title="Notes on software and motorcycles — Mert Pekmen"
+  titleTr="Yazılım ve motosiklet notları — Mert Pekmen"
+  titleDe="Software und Motorräder — Mert Pekmen"
+  description="Personal notes by Mert Pekmen on software, infrastructure and riding motorcycles."
+  descriptionTr="Mert Pekmen’in yazılım, altyapı ve motosiklet deneyimlerinden kişisel notlar."
+  descriptionDe="Persönliche Notizen von Mert Pekmen zu Software, Infrastruktur und Motorradfahren."
 >
   <section class="page-head">
     <div class="container">
       <div class="page-head__top">
         <span class="label">
-          (Index) <L10n en="Writing" tr="Yazılar" de="Notizen" />
+          <L10n en="Writing" tr="Yazılar" de="Beiträge" />
         </span>
         <span class="label label--muted">
-          {count} <L10n en="posts" tr="yazı" de="Beiträge" />
+          {count} <L10n en={posts.length === 1 ? "post" : "posts"} tr="yazı" de={posts.length === 1 ? "Beitrag" : "Beiträge"} />
         </span>
       </div>
 
@@ -42,9 +42,9 @@ const dateProps = (iso: string) => ({
         <div class="page-head__aside">
           <p class="page-head__intro">
             <L10n
-              en="Notes on software, systems and the things I ride. Written while doing them, not after."
-              tr="Yazılım, sistemler ve sürdüğüm şeyler üzerine notlar. Yaparken yazıldı, sonra değil."
-              de="Notizen über Software, Systeme und die Dinge, die ich fahre. Geschrieben währenddessen, nicht danach."
+              en="I write about software, the systems I run and the motorcycles I ride."
+              tr="Yazılım, yönettiğim sistemler ve motosiklet deneyimlerim hakkında yazıyorum."
+              de="Ich schreibe über Software, meine Systeme und meine Erfahrungen auf dem Motorrad."
             />
           </p>
         </div>

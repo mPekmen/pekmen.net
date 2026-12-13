@@ -2,14 +2,15 @@
 import L10n from "./L10n.astro";
 import IconArrow from "./IconArrow.astro";
 import { site } from "../data/site";
-import { langOf, localePath, pick } from "../i18n/locale";
+import { langOf, localePath, pathOf, pick } from "../i18n/locale";
 
 const lang = langOf(Astro);
+const isContact = pathOf(Astro) === "/contact/";
 ---
 
 <footer class="site-footer" id="site-footer">
   <div class="container">
-    <div class="footer__cta">
+    {!isContact && <div class="footer__cta">
       <div class="footer__cta-top">
         <span class="label">
           (05) <L10n en="Contact" tr="İletişim" de="Kontakt" />
@@ -28,13 +29,13 @@ const lang = langOf(Astro);
       <div class="footer__cta-body">
         <h2 class="footer__headline">
           <L10n
-            en="Have something in mind?"
-            tr="Aklınızda bir şey mi var?"
-            de="Etwas im Kopf?"
+            en="Have a question?"
+            tr="Bir sorunuz mu var?"
+            de="Haben Sie eine Frage?"
           />
           <br />
           <a href={localePath(lang, "/contact")}>
-            <L10n en="Let's talk." tr="Konuşalım." de="Sprechen wir." />
+            <L10n en="Let's talk." tr="Konuşalım." de="Schreiben Sie mir." />
           </a>
         </h2>
 
@@ -43,7 +44,7 @@ const lang = langOf(Astro);
           <IconArrow />
         </a>
       </div>
-    </div>
+    </div>}
 
     <div class="footer__meta">
       <div class="footer__brand">
@@ -52,18 +53,18 @@ const lang = langOf(Astro);
         </a>
         <p>
           <L10n
-            en="Full-stack developer and infrastructure tinkerer. I build fast, quiet products — and the systems they run on."
-            tr="Full-stack geliştirici ve altyapı meraklısı. Hızlı, sade ürünler ve arkalarındaki sistemleri kuruyorum."
-            de="Full-Stack-Entwickler und Infrastruktur-Tüftler. Ich baue schnelle, leise Produkte — und die Systeme dahinter."
+            en="I share my projects here and write about software, infrastructure and motorcycles."
+            tr="Burada projelerimi paylaşıyor, yazılım, altyapı ve motosiklet hakkında yazıyorum."
+            de="Meine Projekte und Notizen zu Software, Infrastruktur und Motorrädern."
           />
         </p>
       </div>
 
       <nav class="footer__col" aria-label={pick(lang, "Footer navigation", "Alt bilgi gezinmesi", "Fußnavigation")}>
         <h2><L10n en="Sitemap" tr="Sayfalar" de="Seiten" /></h2>
-        <a href={localePath(lang, "/projects")}><L10n en="Work" tr="Projeler" de="Arbeiten" /></a>
+        <a href={localePath(lang, "/projects")}><L10n en="Projects" tr="Projeler" de="Projekte" /></a>
         <a href={localePath(lang, "/blog")}><L10n en="Writing" tr="Yazılar" de="Notizen" /></a>
-        <a href={localePath(lang, "/about")}><L10n en="About" tr="Hakkında" de="Über" /></a>
+        <a href={localePath(lang, "/about")}><L10n en="About" tr="Hakkımda" de="Über mich" /></a>
         <a href={localePath(lang, "/contact")}><L10n en="Contact" tr="İletişim" de="Kontakt" /></a>
         <a href={localePath(lang, "/appointment")}>
           <L10n en="Book a call" tr="Randevu al" de="Termin buchen" />
@@ -84,7 +85,7 @@ const lang = langOf(Astro);
 
       <div class="footer__col">
         <h2><L10n en="Studio" tr="Stüdyo" de="Studio" /></h2>
-        <p>{site.locationShort}</p>
+        <p>{lang === "tr" ? "İstanbul, TR" : site.locationShort}</p>
         <p class="footer__clock-row">
           <time class="footer__clock" data-clock datetime="">--:--</time>
           <span>GMT+3</span>

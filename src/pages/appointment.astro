@@ -9,12 +9,12 @@ const live = isBookingConfigured();
 ---
 
 <BaseLayout
-  title="Book a call — Pekmen"
-  titleTr="Randevu al — Pekmen"
-  titleDe="Termin buchen — Pekmen"
-  description="Request a free Google Meet call with Pekmen. You’ll receive a calendar invitation after approval."
-  descriptionTr="Pekmen ile ücretsiz bir Google Meet görüşmesi talep edin. Onaydan sonra takvim daveti alırsınız."
-  descriptionDe="Fragen Sie ein kostenloses Google-Meet-Gespräch mit Pekmen an. Nach der Bestätigung erhalten Sie eine Kalendereinladung."
+  title="Request a call with Mert Pekmen"
+  titleTr="Mert Pekmen ile görüşme talebi"
+  titleDe="Gesprächstermin mit Mert Pekmen"
+  description="Choose a time for a free 30-minute Google Meet call. I’ll send the calendar invitation after confirming your request."
+  descriptionTr="Google Meet üzerinden ücretsiz 30 dakikalık bir görüşme için saat seçin. Talebinizi onayladığımda takvim daveti göndereceğim."
+  descriptionDe="Wählen Sie einen Termin für ein kostenloses 30-minütiges Gespräch über Google Meet. Nach meiner Bestätigung erhalten Sie eine Kalendereinladung."
 >
   <section class="page-head">
     <div class="container">
@@ -25,8 +25,8 @@ const live = isBookingConfigured();
         <span class="label label--muted">
           <L10n
             en={live ? "Live availability" : "By request"}
-            tr={live ? "Canlı müsaitlik" : "E-posta ile"}
-            de={live ? "Live-Verfügbarkeit" : "Auf Anfrage"}
+            tr={live ? "Güncel saatler" : "E-posta ile"}
+            de={live ? "Freie Termine" : "Auf Anfrage"}
           />
         </span>
       </div>
@@ -101,9 +101,9 @@ const live = isBookingConfigured();
               />
             ) : (
               <L10n
-                en="Online scheduling is being connected. Until then, a request opens in your email app and I confirm the slot personally."
-                tr="Online takvim bağlanıyor. O zamana kadar istek e-posta uygulamanızda açılır ve saati bizzat onaylarım."
-                de="Die Online-Buchung wird gerade verbunden. Bis dahin öffnet sich die Anfrage in Ihrem E-Mail-Programm, und ich bestätige den Slot persönlich."
+                en="The calendar is unavailable. Your request opens in your email app. I’ll confirm the time once you send it."
+                tr="Takvim şu anda kullanılamıyor. Talebiniz e-posta uygulamanızda açılır. Mesajınızı aldıktan sonra saati onaylarım."
+                de="Der Kalender ist derzeit nicht verfügbar. Ihre Anfrage öffnet sich im E-Mail-Programm. Nach dem Versand bestätige ich den Termin persönlich."
               />
             )
           }
