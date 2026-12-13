@@ -7,9 +7,10 @@ import { langOf, localePath } from "../i18n/locale";
 
 interface Props {
   project: Project;
+  wide: boolean;
 }
 
-const { project } = Astro.props;
+const { project, wide } = Astro.props;
 const lang = langOf(Astro);
 const featured = project.slug === "barber" && !project.archived;
 const description = featured ? project.summary : project.short ?? project.summary;
@@ -17,7 +18,7 @@ const description = featured ? project.summary : project.short ?? project.summar
 
 <a class="work-card" href={localePath(lang, `/projects/${project.slug}/`)}>
   <span class="work-card__media">
-    <PortfolioCover {project} sizes="(min-width: 901px) min(60vw, 900px), 100vw" />
+    <PortfolioCover {project} layout={wide ? "lead" : "grid"} />
   </span>
 
   <span class="work-card__body">

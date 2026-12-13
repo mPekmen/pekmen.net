@@ -52,7 +52,9 @@ const dateProps = (iso: string) => ({
         </div>
 
         <div class="work-grid">
-          {selected.map((project) => <WorkCard project={project} />)}
+          {selected.map((project, i) => (
+            <WorkCard {project} wide={i === 0 && selected.length % 2 === 1} />
+          ))}
         </div>
       </div>
     </section>
