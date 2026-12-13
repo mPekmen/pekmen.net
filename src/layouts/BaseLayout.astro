@@ -7,7 +7,7 @@ import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import L10n from "../components/L10n.astro";
 import { site } from "../data/site";
-import { alternates, canonicalUrl, langOf, pathOf } from "../i18n/locale";
+import { alternates, canonicalUrl, langOf, pathOf, pick } from "../i18n/locale";
 
 interface Props {
   title: string;
@@ -103,7 +103,7 @@ const schema = {
     <link
       rel="alternate"
       type="application/rss+xml"
-      title="Pekmen — Yazılar"
+      title={pick(lang, "Pekmen — Posts in Turkish", "Pekmen — Yazılar", "Pekmen — Beiträge auf Türkisch")}
       href="/rss.xml"
     />
     <meta name="generator" content={Astro.generator} />
@@ -128,7 +128,7 @@ const schema = {
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Mert Pekmen — web interfaces, backend systems, everything between."
+      content={pick(lang, "Mert Pekmen — Personal website", "Mert Pekmen — Kişisel web sitesi", "Mert Pekmen — Persönliche Website")}
     />
     <meta property="og:locale" content={localeTag} />
     {

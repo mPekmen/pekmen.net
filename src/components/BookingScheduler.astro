@@ -15,7 +15,7 @@ const live = Astro.props.live ?? true;
 const endpoint = live ? (Astro.props.endpoint ?? "/api/booking").trim() : "";
 
 const submitLabel = endpoint
-  ? { en: "Confirm booking", tr: "Randevuyu onayla", de: "Termin bestätigen" }
+  ? { en: "Request a call", tr: "Randevu talep et", de: "Termin anfragen" }
   : {
       en: "Request this time",
       tr: "Bu saati talep et",
@@ -52,9 +52,9 @@ const submitLabel = endpoint
           />
         ) : (
           <L10n
-            en="Live scheduling isn't connected yet. Pick a time and send the request — I'll confirm by email."
-            tr="Canlı takvim henüz bağlı değil. Bir saat seçip isteği gönderin — e-posta ile onaylayayım."
-            de="Die Live-Buchung ist noch nicht verbunden. Wählen Sie eine Zeit und senden Sie die Anfrage — ich bestätige per E-Mail."
+            en="Choose a time and send the request from your email app. I’ll reply by email."
+            tr="Bir saat seçip talebinizi e-posta uygulamanızdan gönderin. Size e-postayla yanıt vereceğim."
+            de="Wählen Sie eine Uhrzeit und senden Sie die Anfrage über Ihr E-Mail-Programm. Ich antworte per E-Mail."
           />
         )
       }
@@ -200,9 +200,9 @@ const submitLabel = endpoint
 
       <p class="scheduler__note">
         <L10n
-          en="No payment, no account. You'll get a calendar invitation."
-          tr="Ödeme yok, hesap yok. Takvim daveti alacaksınız."
-          de="Keine Zahlung, kein Konto. Sie erhalten eine Kalendereinladung."
+          en="No account or payment required. I’ll send a calendar invitation once I confirm the time."
+          tr="Üyelik ve ödeme gerekmiyor. Saati onayladığımda takvim davetini göndereceğim."
+          de="Sie brauchen kein Konto und zahlen nichts. Nach meiner Bestätigung erhalten Sie eine Kalendereinladung."
         />
       </p>
 
@@ -307,7 +307,7 @@ const submitLabel = endpoint
       slotRequired: "Pick a time first.",
       sending: "Sending request…",
       submit: "Request this time",
-      submitLive: "Confirm booking",
+      submitLive: "Request a call",
       taken: "That time was just taken. Pick another slot.",
       checkingBooking: "We’re still checking this request. Try again shortly using the same details.",
       error: "Something went wrong. Please try again, or email me directly.",
@@ -342,7 +342,7 @@ const submitLabel = endpoint
       slotRequired: "Önce bir saat seçin.",
       sending: "Randevu isteği gönderiliyor…",
       submit: "Bu saati talep et",
-      submitLive: "Randevuyu onayla",
+      submitLive: "Randevu talep et",
       taken: "O saat az önce doldu. Başka bir saat seçin.",
       checkingBooking: "Talebinizi hâlâ kontrol ediyoruz. Biraz sonra aynı bilgilerle tekrar deneyin.",
       error:
@@ -380,7 +380,7 @@ const submitLabel = endpoint
       slotRequired: "Bitte zuerst eine Uhrzeit wählen.",
       sending: "Anfrage wird gesendet…",
       submit: "Diese Zeit anfragen",
-      submitLive: "Termin bestätigen",
+      submitLive: "Termin anfragen",
       taken: "Diese Zeit wurde gerade vergeben. Bitte eine andere wählen.",
       checkingBooking: "Wir prüfen Ihre Anfrage noch. Versuchen Sie es gleich mit denselben Angaben erneut.",
       error:

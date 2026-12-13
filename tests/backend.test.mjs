@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { canonicalUrl, localePath } from "../src/i18n/locale.ts";
 import { DatabaseSync } from "node:sqlite";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -606,16 +607,19 @@ test("Studio Analytics reports only Cloudflare-provided visit groups", async (t)
 test("Studio Analytics includes today and distinguishes GraphQL errors from empty results", async (t) => {
   Object.assign(process.env, { STUDIO_ANALYTICS_TOKEN: "test-token", STUDIO_ANALYTICS_ACCOUNT: "c".repeat(32), STUDIO_ANALYTICS_SITE: "d".repeat(32) });
   t.after(() => { for (const name of ["TOKEN", "ACCOUNT", "SITE"]) delete process.env[`STUDIO_ANALYTICS_${name}`]; });
-  const external = mockFetch(t, (url, init) => {
-    assert.equal(url.href, "https://api.cloudflare.com/client/v4/graphql");
-    const query = JSON.parse(init.body).query;
-    const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
-    assert.match(query, /datetime_geq:/);
-    assert.ok(query.includes(`${tomorrow}T00:00:00Z`));
+  const now = Date.parse("2026-10-31T12:00:00Z");
+  t.mock.method(Date, "now", () => now);
+  const external = mockFetch(t, () => {
     return Response.json({ errors: [{ message: "bad query" }], data: { viewer: { accounts: [{ daily: [] }] } } });
   });
   assert.equal((await readStudioAnalytics(30)).state, "unavailable");
   assert.equal(external.mock.callCount(), 1);
+  // The client catches fetch errors, so assertions inside the mock can pass silently.
+  const [url, init] = external.mock.calls[0].arguments;
+  assert.equal(String(url), "https://api.cloudflare.com/client/v4/graphql");
+  const { query } = JSON.parse(init.body);
+  assert.match(query, /datetime_geq: "2026-10-02T00:00:00Z"/);
+  assert.match(query, /datetime_lt: "2026-11-01T00:00:00.000Z"/);
 });
 
 test("logout requires a valid session and CSRF token before clearing the cookie", async () => {
@@ -880,4 +884,18 @@ test("an in-flight legacy move and a create compete for the same buffered range"
   assert.equal(writes.length, 1);
   assert.equal(emails.length, 1);
   assert.equal(events.get(original.id).start.dateTime, firstSlot);
+});
+
+test("localized page links match canonical URLs and preserve file extensions", () => {
+  const origin = "https://pekmen.net";
+  for (const lang of ["en", "tr", "de"]) {
+    const prefix = lang === "en" ? "" : "/" + lang;
+    for (const path of ["/", "/projects/", "/blog/example/", "/contact/"]) {
+      const expected = prefix + path;
+      assert.equal(localePath(lang, path), expected);
+      assert.equal(localePath(lang, path.slice(0, -1)), expected);
+      assert.equal(canonicalUrl(origin, lang, expected), origin + expected);
+    }
+  }
+  assert.equal(localePath("en", "/rss.xml"), "/rss.xml");
 });
