@@ -17,15 +17,15 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.4",
-    "@fontsource-variable/inter-tight": "^5.3.0",
-    "astro": "^7.4.5"
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "astro": "^7.5.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@playwright/test": "1.66.0",
-    "@types/node": "^26.6.6",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^26.6.12",
     "typescript": "^6.0.3",
-    "wrangler": "^4.157.0"
+    "wrangler": "^4.176.0"
   },
   "engines": {
     "node": ">=22"
